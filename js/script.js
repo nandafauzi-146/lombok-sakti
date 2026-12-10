@@ -584,20 +584,15 @@
  * Section layout classes, CTA banners, Google Maps embed, and promo dialog.
  */
 (function () {
-  // Inject bottom CTA banners above each page footer
-  ['v-beranda', 'v-menu', 'v-tentang', 'v-cara-pesan'].forEach((id) => {
-    const view = document.getElementById(id);
-    const footer = view && view.querySelector('footer');
-    if (!footer) return;
-
+  // Inject bottom CTA banner above the order-guide page footer
+  const caraPesanView = document.getElementById('v-cara-pesan');
+  const caraPesanFooter = caraPesanView && caraPesanView.querySelector('footer');
+  if (caraPesanFooter) {
     const cta = document.createElement('div');
     cta.className = 'cta';
-    cta.innerHTML =
-      id === 'v-cara-pesan'
-        ? '<b>Masih bingung pilih menu?</b><a href="#menu">Lihat Menu</a>'
-        : '<b>Siap coba level pedasmu?</b><a href="#cara-pesan">Pesan Sekarang</a>';
-    footer.before(cta);
-  });
+    cta.innerHTML = '<b>Masih bingung pilih menu?</b><a href="#menu">Lihat Menu</a>';
+    caraPesanFooter.before(cta);
+  }
 
   // Tag promo and category sections on the home page
   document.querySelectorAll('#v-beranda h2').forEach((heading) => {
