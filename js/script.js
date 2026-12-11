@@ -89,7 +89,7 @@
       link.addEventListener('click', (e) => {
         e.preventDefault();
         sheet.hidden = true;
-        showToast('Membuka ' + link.textContent + '… (simulasi  )');
+        showToast('Membuka ' + link.textContent + '… (    )');
       });
     });
   }
@@ -150,7 +150,7 @@
     if (isAppLink && !link.closest('#sheet') && link.getAttribute('href') !== '#cara-pesan') {
       link.addEventListener('click', (e) => {
         e.preventDefault();
-        showToast('Membuka ' + text.split(/\s{2,}|Buka/)[0].trim() + '… (simulasi  )');
+        showToast('Membuka ' + text.split(/\s{2,}|Buka/)[0].trim() + '… (    )');
       });
     }
   });
