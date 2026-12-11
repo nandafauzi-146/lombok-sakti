@@ -518,9 +518,44 @@
 })();
 
 /**
- * Sticky floating oval navigation header on scroll.
+ * Sticky floating oval navigation header on scroll & mobile icon-only nav links.
  */
 (function () {
+  const NAV_ICONS = {
+    '#beranda':
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
+    '#menu':
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M15 3v18M15 3c3 0 4 3 4 6s-1 4-4 4"/></svg>',
+    '#tentang':
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    '#cara-pesan':
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>'
+  };
+
+  document.querySelectorAll('header nav a').forEach((link) => {
+    const href = link.getAttribute('href');
+    const icon = NAV_ICONS[href];
+    if (!icon || link.querySelector('.nav-ico')) return;
+
+    const label = link.textContent.trim();
+    link.setAttribute('aria-label', label);
+    link.setAttribute('title', label);
+    link.innerHTML =
+      '<span class="nav-ico" aria-hidden="true">' +
+      icon +
+      '</span><span class="nav-label">' +
+      label +
+      '</span>';
+  });
+
   function setOvalState(header, isOval) {
     const els = [header, ...header.children];
     els.forEach((el) => el.style.setProperty('transition', 'none', 'important'));
@@ -556,7 +591,13 @@
 
   function updateHeaders() {
     scheduled = false;
+    const isMobile = window.innerWidth <= 768;
     document.querySelectorAll('header').forEach((header) => {
+      if (isMobile) {
+        header.classList.remove('oval');
+        header.style.removeProperty('margin-bottom');
+        return;
+      }
       if (!header.offsetHeight) return;
       const isOval = header.classList.contains('oval');
       if (!isOval && window.scrollY > 80) {
