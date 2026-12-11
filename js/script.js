@@ -1,40 +1,10 @@
 /**
- * Hash-based page routing and transition loading indicator.
+ * Ensure active page container is visible on multi-page navigation.
  */
 (function () {
-  const pages = document.querySelectorAll('.pg');
-  const fallbackPage = document.getElementById('v-beranda');
-  const loader = document.getElementById('muat');
-  let loaderTimer;
-
-  function route() {
-    const id = (location.hash || '#beranda').slice(1);
-    let matched = false;
-
-    pages.forEach((page) => {
-      const isActive = page.id === 'v-' + id;
-      page.hidden = !isActive;
-      if (isActive) matched = true;
-    });
-
-    if (!matched && fallbackPage) {
-      fallbackPage.hidden = false;
-    }
-
-    window.scrollTo(0, 0);
-  }
-
-  window.addEventListener('hashchange', () => {
-    route();
-    if (!loader) return;
-    loader.hidden = false;
-    clearTimeout(loaderTimer);
-    loaderTimer = setTimeout(() => {
-      loader.hidden = true;
-    }, 800);
+  document.querySelectorAll('.pg').forEach((page) => {
+    page.hidden = false;
   });
-
-  route();
 })();
 
 /**
@@ -116,7 +86,7 @@
     card.dataset.price = (card.textContent.match(/Rp (\d+)\.000/) || [])[1] || '';
 
     if (card.dataset.cat !== 'Minuman' && sheet) {
-      card.querySelectorAll('a[href="#cara-pesan"]').forEach((link) => {
+      card.querySelectorAll('a[href="cara-pesan.html"]').forEach((link) => {
         link.addEventListener('click', (e) => {
           e.preventDefault();
           currentOrder = { name: title, lv: +card.dataset.lv || 3 };
@@ -147,7 +117,7 @@
   document.querySelectorAll('a').forEach((link) => {
     const text = link.textContent.trim();
     const isAppLink = /^(ShopeeFood|GrabFood|GoFood|WhatsApp|Pesan via WhatsApp)/.test(text);
-    if (isAppLink && !link.closest('#sheet') && link.getAttribute('href') !== '#cara-pesan') {
+    if (isAppLink && !link.closest('#sheet') && link.getAttribute('href') !== 'cara-pesan.html') {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         showToast('Membuka ' + text.split(/\s{2,}|Buka/)[0].trim() + '… (    )');
@@ -301,13 +271,13 @@
  * Interactive hero spice level picker, pointer parallax, level cards, and scroll reveals.
  */
 (function () {
-  const hero = document.querySelector('[data-dc-tpl="35"]');
+  const hero = document.querySelector('#v-beranda [data-dc-tpl="35"]');
   if (!hero) return;
 
   const NAMES = ['Santai', 'Lumayan', 'Pedas', 'Sakti', 'Ampun'];
   const WORDS = ['Santai.', 'Lumayan.', 'Pedas.', 'Nendang.', 'Ampun.'];
   const DESCRIPTIONS = [
-    'Cabai hijau, aman untuk pemula.',
+    'Cabai rawit , aman untuk pemula.',
     'Mulai terasa, masih ramah.',
     'Keringat mulai keluar.',
     'Hanya untuk yang berani.',
@@ -315,11 +285,11 @@
   ];
   const GLOW_COLORS = ['#6B4A1C', '#8E4A16', '#B33D18', '#C42A1A', '#E4190E'];
   const MODEL_IMAGES = [
-    'assets/images/hero-geprek.webp',
-    'assets/images/hero-geprek.webp',
-    'assets/images/model-level3.webp',
-    'assets/images/model-level4.webp',
-    'assets/images/model-level5.webp'
+    'assets/hero-geprek.webp',
+    'assets/hero-geprek.webp',
+    'assets/model-level3.webp',
+    'assets/model-level4.webp',
+    'assets/model-level5.webp'
   ];
 
   const h1 = hero.querySelector('h1');
@@ -395,7 +365,7 @@
     }
 
     if (photoImg) {
-      const nextSrc = MODEL_IMAGES[level - 1] || 'assets/images/hero-geprek.webp';
+      const nextSrc = MODEL_IMAGES[level - 1] || 'assets/hero-geprek.webp';
       if (photoImg.getAttribute('src') !== nextSrc) {
         photoImg.src = nextSrc;
       }
@@ -522,19 +492,19 @@
  */
 (function () {
   const NAV_ICONS = {
-    '#beranda':
+    'index.html':
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
-    '#menu':
+    'menu.html':
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M15 3v18M15 3c3 0 4 3 4 6s-1 4-4 4"/></svg>',
-    '#tentang':
+    'tentang.html':
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
-    '#cara-pesan':
+    'cara-pesan.html':
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
       'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>'
@@ -631,7 +601,7 @@
   if (caraPesanFooter) {
     const cta = document.createElement('div');
     cta.className = 'cta';
-    cta.innerHTML = '<b>Masih bingung pilih menu?</b><a href="#menu">Lihat Menu</a>';
+    cta.innerHTML = '<b>Masih bingung pilih menu?</b><a href="menu.html">Lihat Menu</a>';
     caraPesanFooter.before(cta);
   }
 
@@ -686,12 +656,19 @@
     }
   }
 
+  // Track session visit across all pages so promo poster only pops up on initial entry
+  let hasVisited = false;
+  try {
+    hasVisited = sessionStorage.getItem('lombokSaktiVisited') === '1';
+    sessionStorage.setItem('lombokSaktiVisited', '1');
+  } catch (_) {}
+
   // Promo modal dialog
   const poster = document.getElementById('poster');
   if (poster) {
     const posterImg = poster.querySelector('img');
     if (posterImg) {
-      posterImg.src = 'assets/images/hero-geprek.webp';
+      posterImg.src = 'assets/hero-geprek.webp';
       posterImg.alt = 'Pelanggan menikmati ayam geprek';
     }
 
@@ -701,8 +678,10 @@
       if (e.target === poster) poster.close();
     });
 
-    setTimeout(() => {
-      if (poster.showModal) poster.showModal();
-    }, 700);
+    if (!hasVisited) {
+      setTimeout(() => {
+        if (poster.showModal) poster.showModal();
+      }, 700);
+    }
   }
 })();

@@ -749,7 +749,11 @@ div:has(> nav + h1) {
 
 div:has(> nav + h1) > nav,
 div:has(> nav + h1) > nav * {
-  color: #fff !important;
+  display: none !important;
+}
+
+nav + h1 + p {
+  display: none !important;
 }
 
 nav + h1 {
@@ -764,11 +768,6 @@ nav + h1 {
   background: linear-gradient(180deg, #FFE680 0%, #FFB81C 52%, #FF7A1A 100%);
   -webkit-background-clip: text;
   background-clip: text;
-}
-
-nav + h1 + p {
-  color: #fff !important;
-  margin-inline: auto;
 }
 
 h2[data-dc-tpl] {
@@ -956,8 +955,20 @@ div:has(> header) {
   background: linear-gradient(#7A1B10, #7A1B10) top / 100% 220px no-repeat, #FFF3EC !important;
 }
 
+@keyframes navbarIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 header {
   --t: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: navbarIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
   position: sticky !important;
   top: 0;
   z-index: 50;
@@ -973,12 +984,21 @@ header {
   clip-path: none !important;
 }
 
-header a[href="#beranda"]:not(nav a),
-header a[href="#beranda"]:not(nav a) * {
+header a[href="index.html"]:not(nav a),
+header a[href="index.html"]:not(nav a) * {
   color: #fff !important;
 }
 
-header a[href="#cara-pesan"]:not(nav a) {
+.nav-logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  display: block;
+}
+
+header a[href="cara-pesan.html"]:not(nav a) {
   background: #FFC933 !important;
   color: #3B0A08 !important;
 }
@@ -991,6 +1011,7 @@ header nav {
 
 header nav a {
   color: #fff !important;
+  transition: background var(--t), color var(--t), transform var(--t), padding var(--t);
 }
 
 header nav a:hover {
@@ -1061,10 +1082,11 @@ header.oval > nav {
     box-shadow: 0 12px 32px rgba(59, 10, 8, 0.45) !important;
     transition: none !important;
   }
-  header > a[href="#beranda"] svg {
-    width: 36px;
+  header > a[href="index.html"] .nav-logo-img {
+    width: 38px;
+    height: 38px;
   }
-  header > a[href="#beranda"] span span + span {
+  header > a[href="index.html"] span span + span {
     display: none;
   }
   header > nav a {
@@ -1128,6 +1150,7 @@ header.oval > nav {
   header > a,
   header > div,
   header > nav {
+    animation: none !important;
     transition: none !important;
   }
 }
@@ -1564,6 +1587,16 @@ footer a.peta:hover {
   }
 }
 
+/* Uniform footer copyright */
+footer > div:last-child > div {
+  justify-content: center !important;
+  text-align: center;
+}
+
+footer > div:last-child > div > span:nth-child(2) {
+  display: none !important;
+}
+
 /* Mobile polish across all pages (<= 768px) */
 @media (max-width: 768px) {
   section:not(:has(h1)) {
@@ -1656,8 +1689,10 @@ footer a.peta:hover {
   footer > div:last-child > div {
     padding: 16px !important;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center !important;
+    justify-content: center !important;
     gap: 6px !important;
+    text-align: center;
   }
   .box {
     padding: 22px 18px;
