@@ -14,9 +14,9 @@
      ====================================================================== */
 
   const APP_URLS = {
-    GoFood: 'https://gofood.co.id',
-    GrabFood: 'https://food.grab.com/id',
-    ShopeeFood: 'https://shopeefood.co.id',
+    GoFood: 'https://gofood.co.id/yogyakarta/restaurant/geprekan-adin-mutihan-d1694ad7-e87c-40ce-a65e-60baba55e0f9',
+    GrabFood: 'https://dineout.grab.com/id/id/restaurants/geprekan-adin-madurejo-pandeyan--6-C7WDT6DATRNUA6',
+    ShopeeFood: 'https://shopee.co.id/universal-link/now-food/shop/20468043?deep_and_deferred=1&shareChannel=copy_link',
     WhatsApp: 'https://wa.me/6285713007673'
   };
 
@@ -623,17 +623,37 @@
         '<span class="nav-label">' + label + '</span>';
     });
 
+    /**
+     * Ubah header antara mode penuh <-> oval tanpa lonjakan layout:
+     * margin-bottom mengompensasi selisih tinggi karena header sticky mengecil.
+     */
     function setOvalState(header, makeOval) {
+      const els = [header, ...header.children];
+      els.forEach((el) => el.style.setProperty('transition', 'none', 'important'));
+
+      const wasOval = header.classList.contains('oval');
+      const prevMargin = header.style.marginBottom;
+
+      // Ukur tinggi kedua mode tanpa transisi.
+      header.style.removeProperty('margin-bottom');
+      header.classList.remove('oval');
+      const fullHeight = header.offsetHeight;
+      header.classList.add('oval');
+      const ovalHeight = header.offsetHeight;
+
+      // Kembalikan state semula, lalu nyalakan transisi lagi.
+      header.classList.toggle('oval', wasOval);
+      if (prevMargin) header.style.setProperty('margin-bottom', prevMargin, 'important');
+      void header.offsetHeight;
+      els.forEach((el) => el.style.removeProperty('transition'));
+      void header.offsetHeight;
+
+      header.classList.toggle('oval', makeOval);
       header.style.setProperty(
-        'will-change',
-        'width, max-width, padding, gap, border-radius, box-shadow',
+        'margin-bottom',
+        (makeOval ? Math.max(0, fullHeight - ovalHeight) : 0) + 'px',
         'important'
       );
-      header.classList.toggle('oval', makeOval);
-      clearTimeout(header._navTransitionTimer);
-      header._navTransitionTimer = window.setTimeout(() => {
-        header.style.removeProperty('will-change');
-      }, 500);
     }
 
     let scheduled = false;
@@ -652,6 +672,8 @@
           }
           return;
         }
+        if (!header.offsetHeight) return;
+
         // Histeresis (80px masuk, 30px keluar) mencegah berkedip.
         const isOval = header.classList.contains('oval');
         if (!isOval && window.scrollY > 80) setOvalState(header, true);

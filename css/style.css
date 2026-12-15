@@ -1001,7 +1001,7 @@ main {
 }
 
 header.site-header {
-  --t: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --t: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   animation: navbarIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
   position: sticky;
   top: 0;
@@ -1021,8 +1021,6 @@ header.site-header {
   border: 2px solid transparent;
   border-radius: 0;
   box-shadow: none;
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 .brand-link,
@@ -1083,7 +1081,6 @@ header.site-header.oval {
   border-color: var(--kuning);
   border-radius: 50px;
   box-shadow: 0 10px 30px rgba(59, 10, 8, 0.35);
-  margin-bottom: 24px;
 }
 
 header.site-header.oval > nav {
