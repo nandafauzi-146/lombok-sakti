@@ -396,10 +396,12 @@
   if (window.matchMedia('(pointer:fine)').matches) {
     hero.addEventListener('pointermove', (e) => {
       const rect = hero.getBoundingClientRect();
+      hero.classList.add('parallax-active');
       hero.style.setProperty('--mx', (((e.clientX - rect.left) / rect.width) * 2 - 1).toFixed(3));
       hero.style.setProperty('--my', (((e.clientY - rect.top) / rect.height) * 2 - 1).toFixed(3));
     });
     hero.addEventListener('pointerleave', () => {
+      hero.classList.remove('parallax-active');
       hero.style.setProperty('--mx', 0);
       hero.style.setProperty('--my', 0);
     });
@@ -453,7 +455,7 @@
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0 }
   );
 
   function markReveal(el, delay) {
@@ -649,10 +651,7 @@
       card.classList.add('kartu-peta');
       card.innerHTML =
         '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4776.49933545383!2d110.47017699999999!3d-7.793534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a5119104d6ea7%3A0x5bb87ebb0efab4ea!2sPAWON\'E%20BU%20YANTI%20DAN%20GEPREKAN%20ADIN!5e1!3m2!1sid!2sid!4v1796870378365!5m2!1sid!2sid" ' +
-        'title="Peta lokasi di Google Maps" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
-        '<a class="peta" href="' +
-        mapLink.href +
-        '" target="_blank" rel="noopener">Buka peta di Google Maps</a>';
+        'title="Peta lokasi di Google Maps" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
     }
   }
 
