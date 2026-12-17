@@ -204,16 +204,6 @@ Tanpa JavaScript, isi halaman tetap tampil, tetapi filter, favorit, dan hero int
 
 Website memakai `aria-pressed`, `aria-live`, navigasi keyboard pada jendela pemesanan, dan pengaturan kurangi gerak. Audit menyeluruh belum dilakukan.
 
-### Keterbatasan dan Pengembangan
-
-| Keterbatasan | Saran |
-|---|---|
-| Data menu ditulis langsung di HTML | Pindahkan ke file JSON |
-| Banyak gaya inline dan `!important` | Pindahkan ke kelas CSS |
-| JavaScript bergantung pada susunan elemen dan `data-dc-tpl` | Gunakan id atau kelas yang bermakna |
-| Filter harga menganggap harga kelipatan seribu | Simpan harga sebagai atribut angka |
-| Level pedas tidak terkirim otomatis | Isi pesan WhatsApp otomatis |
-| Favorit hanya tersimpan di satu browser | Tambahkan akun jika dibutuhkan |
 
 ## Anggota Kelompok
 
